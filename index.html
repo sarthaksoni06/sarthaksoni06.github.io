@@ -1,437 +1,1566 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sarthak Soni | Strategic Portfolio</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <style>
-        /* Custom Tailwind Configuration for the 'Inter' font */
-        html { scroll-behavior: smooth; }
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #141414; /* Deep Charcoal Background */
-            color: #ffffff; /* White Text */
-        }
-        /* Style for the button hover effect */
-        .cta-button { transition: background-color 0.3s, transform 0.2s; }
-        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(229, 9, 20, 0.6); } /* Red Shadow */
-        
-        .project-card { 
-            transition: all 0.3s ease-in-out; 
-            background-color: #1f1f1f; /* Slightly lighter card background */
-            min-width: 300px; /* Set card width for horizontal scrolling */
-            max-width: 300px;
-        }
-        .project-card:hover { 
-            transform: scale(1.05); /* Netflix-style zoom on hover */
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); 
-            z-index: 10;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARTHAK SONI — AI, Data Analytics & Global Project Leadership</title>
 
-        /* Custom scrollbar for horizontal row */
-        .horizontal-row::-webkit-scrollbar {
-            height: 8px;
-        }
-        .horizontal-row::-webkit-scrollbar-thumb {
-            background-color: #E50914; /* Netflix Red Scrollbar */
-            border-radius: 10px;
-        }
-        .horizontal-row::-webkit-scrollbar-track {
-            background: #2a2a2a;
-        }
-    </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': '#E50914', /* Netflix Red */
-                        'primary-dark': '#B80710', /* Darker Red for hover */
-                        'secondary': '#F0A500', /* Gold/Amber Accent */
-                        'dark-bg': '#141414',
-                        'dark-card': '#1f1f1f',
-                        'dark-text': '#f0f0f0',
-                    }
-                }
+  <!-- Google Fonts: Bebas Neue for Netflix-style display headers, Inter for clean UI copy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            netflix: {
+              red: '#E50914',
+              redHover: '#F40612',
+              darkBg: '#141414',
+              darkCard: '#1F1F1F',
+              darkElevated: '#2A2A2A',
+              lightBg: '#F8F9FA',
+              lightCard: '#FFFFFF',
             }
+          }
         }
-    </script>
+      }
+    };
+  </script>
+
+  <!-- Minimal utility styles for hiding carousel scrollbars cleanly -->
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="text-dark-text">
+<body class="font-sans antialiased bg-netflix-lightBg text-[#141414] dark:bg-netflix-darkBg dark:text-white transition-colors duration-300 overflow-x-hidden selection:bg-netflix-red selection:text-white">
 
-    <!-- 
-        ======================================================================
-        NAVIGATION BAR (HEADER) - Transparent/Dark
-        ======================================================================
-    -->
-    <header class="sticky top-0 z-50 bg-black/80 shadow-2xl">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo/Name -->
-                <div class="flex-shrink-0">
-                    <a href="#hero" class="text-3xl font-extrabold text-primary hover:text-white transition duration-300">
-                        SARTHAK SONI
-                    </a>
-                </div>
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-white/95 via-white/80 to-transparent dark:from-[#141414]/95 dark:via-[#141414]/75 dark:to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-10">
-                    <a href="#episodes" class="text-gray-300 hover:text-primary transition duration-300 font-medium">Episodes</a>
-                    <a href="#projects" class="text-gray-300 hover:text-primary transition duration-300 font-medium">Case Studies</a>
-                    <a href="#contact" class="text-gray-300 hover:text-primary transition duration-300 font-medium">Connect</a>
-                </div>
+        <!-- Left: Netflix-style Red Wordmark + Desktop Links -->
+        <div class="flex items-center gap-8">
+          <a href="#home" class="font-display text-3xl sm:text-4xl tracking-wider text-netflix-red hover:text-netflix-redHover transition-colors select-none">
+            SARTHAK
+          </a>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="text-gray-300 hover:text-primary p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    </button>
-                </div>
-            </div>
-        </nav>
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="md:hidden hidden bg-black/90">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#episodes" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-primary/20 hover:text-primary">Episodes</a>
-                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-primary/20 hover:text-primary">Case Studies</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-primary/20 hover:text-primary">Connect</a>
-            </div>
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700 dark:text-gray-300">
+            <a href="#home" class="hover:text-netflix-red dark:hover:text-white transition-colors">Home</a>
+            <a href="#projects" class="hover:text-netflix-red dark:hover:text-white transition-colors">Projects</a>
+            <a href="#experience" class="hover:text-netflix-red dark:hover:text-white transition-colors">Experience</a>
+            <a href="#skills" class="hover:text-netflix-red dark:hover:text-white transition-colors">AI &amp; Skills</a>
+            <a href="#credentials" class="hover:text-netflix-red dark:hover:text-white transition-colors">Credentials</a>
+            <a href="#contact" class="hover:text-netflix-red dark:hover:text-white transition-colors">Contact</a>
+          </nav>
         </div>
-    </header>
 
-    <main>
-        <!-- 
-            ======================================================================
-            HERO SECTION - The 'Featured Title'
-            ======================================================================
-        -->
-        <section id="hero" class="relative bg-dark-bg py-24 md:py-36 overflow-hidden border-b-4 border-primary">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:flex lg:items-center lg:justify-between">
-                    <!-- Text Content -->
-                    <div class="lg:w-3/4">
-                        <span class="text-xl font-bold uppercase text-secondary tracking-widest block mb-4">
-                            NOW STREAMING
-                        </span>
-                        <h1 class="text-6xl font-extrabold tracking-tighter sm:text-7xl md:text-8xl leading-tight">
-                            The Soni <span class="text-primary">Strategy.</span>
-                        </h1>
-                        <p class="mt-6 text-2xl text-gray-300 max-w-3xl">
-                            Analytical and impact-driven professional with a robust foundation in Data Analytics, Product Thinking, and Business Consulting**. Eager to drive innovation and strategic growth.
-                        </p>
-                        <div class="mt-10 flex space-x-4">
-                            <a href="#episodes" class="cta-button bg-primary text-white font-semibold py-3 px-8 text-lg rounded-lg shadow-lg hover:bg-primary-dark flex items-center">
-                                <i data-lucide="play" class="w-5 h-5 mr-2 fill-white"></i> Start Watching (Episodes)
-                            </a>
-                            <a href="#projects" class="cta-button bg-gray-600 text-white font-semibold py-3 px-8 text-lg rounded-lg shadow-md hover:bg-gray-500 flex items-center">
-                                <i data-lucide="monitor" class="w-5 h-5 mr-2"></i> Featured Content
-                            </a>
-                        </div>
-                    </div>
+        <!-- Right: Theme Toggle, Copy Email CTA, Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Light / Dark Mode Toggle Switch -->
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle Light and Dark Mode"
+            class="flex items-center gap-2 px-3 py-2 rounded-full bg-gray-200/90 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 border border-gray-300/70 dark:border-white/15 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 transition-all cursor-pointer"
+          >
+            <!-- Sun Icon (shown in Dark Mode to switch to Light) -->
+            <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode to switch to Dark) -->
+            <svg id="moonIcon" class="w-4 h-4 text-gray-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span id="themeLabel" class="hidden sm:inline">Light</span>
+          </button>
 
-                    <!-- Image Placeholder (Moved to the side for profile photo) -->
-                    <div class="hidden lg:block lg:w-1/4 flex justify-end">
-                        <div class="w-48 h-48 bg-gray-700 rounded-full flex items-center justify-center shadow-xl border-4 border-gray-600 overflow-hidden">
-                            <img 
-                                src="https://placehold.co/200x200/E50914/ffffff?text=Profile" 
-                                alt="Sarthak Soni Professional Photo" 
-                                class="w-full h-full object-cover" 
-                                onerror="this.onerror=null; this.src='https://placehold.co/200x200/E50914/ffffff?text=Profile';"
-                            >
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+          <!-- Quick Copy Email CTA -->
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-netflix-red hover:bg-netflix-redHover text-white text-sm font-semibold shadow-md shadow-netflix-red/25 transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Email</span>
+          </button>
 
-        <!-- 
-            ======================================================================
-            EPISODES SECTION (Work Experience)
-            ======================================================================
-        -->
-        <section id="episodes" class="bg-[#1f1f1f] py-16 md:py-24 border-t-4 border-gray-700">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center">
-                    <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
-                        The Sarthak Soni Story: Episode Guide
-                    </h2>
-                    <p class="mt-4 text-xl text-gray-400">
-                        My professional journey, highlighting key roles and impact.
-                    </p>
-                </div>
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2.5 rounded-lg bg-gray-200/80 dark:bg-white/10 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-white/20 transition-colors cursor-pointer"
+          >
+            <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-                <div class="mt-12 space-y-12">
-                    
-                    <!-- Season 1: EY (The Consultant Arc) -->
-                    <div class="bg-dark-card p-8 rounded-xl shadow-2xl border-l-4 border-primary">
-                        <h3 class="text-3xl font-bold text-white mb-6 flex items-center">
-                            <i data-lucide="monitor-play" class="w-7 h-7 text-primary mr-3"></i> Season 1: The EY Consulting Arc
-                        </h3>
-                        
-                        <!-- Episode 1: Associate Consultant (Present) -->
-                        <div class="mb-6 p-4 border-b border-gray-700 last:border-b-0">
-                            <div class="flex justify-between items-start">
-                                <h4 class="text-xl font-semibold text-gray-200">Episode 2: Associate Consultant | EY (Aug 2024 - Present)</h4>
-                                <span class="text-sm font-medium text-secondary">Present</span>
-                            </div>
-                            <ul class="text-gray-400 mt-2 space-y-1 text-base ml-5 list-disc">
-                                <li>Pioneered a first-of-its-kind **3-month partnership with EY South Africa**, evaluating tech systems and operational risks for one of Africa's largest banks.</li>
-                                <li>**Spearheaded** a high-impact engagement with EY Dubai for a global supply chain giant, leading end-to-end IT risk and compliance analysis.</li>
-                                <li>Contributed to projects with industry leaders (Accenture, Nykaa, Vodafone) providing strategic insights on IT risk management.</li>
-                            </ul>
-                        </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 dark:bg-[#141414]/98 backdrop-blur-md border-b border-gray-200 dark:border-white/10 px-4 pt-2 pb-5 space-y-2 shadow-xl">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">Home</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">AI &amp; Skills</a>
+      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">Credentials</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/10">Contact</a>
+      <button
+        type="button"
+        onclick="copyEmail()"
+        class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-netflix-red text-white text-sm font-semibold"
+      >
+        Copy Email (sarthaksoni06@gmail.com)
+      </button>
+    </div>
+  </header>
 
-                        <!-- Episode 2: Senior Analyst (Past) -->
-                        <div class="p-4 border-b border-gray-700 last:border-b-0">
-                            <div class="flex justify-between items-start">
-                                <h4 class="text-xl font-semibold text-gray-200">Episode 1: Senior Analyst | EY (Aug 2023 - Aug 2024)</h4>
-                                <span class="text-sm font-medium text-secondary">Completed</span>
-                            </div>
-                            <ul class="text-gray-400 mt-2 space-y-1 text-base ml-5 list-disc">
-                                <li>Synthesized complex data into actionable insights and presented clear recommendations to stakeholders.</li>
-                                <li>Led integration of advanced engineering software, **increasing project accuracy by 15%**.</li>
-                                <li>Developed streamlined data management practices to enhance information accessibility and security.</li>
-                            </ul>
-                        </div>
-                    </div>
+  <!-- ==================== CINEMATIC HERO BILLBOARD ==================== -->
+  <section id="home" class="relative w-full min-h-[86vh] sm:min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Adaptive Animated Neural / Data-Grid Canvas Backdrop -->
+    <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80 dark:opacity-70"></canvas>
 
-                    <!-- Season 2: AIESEC (The Leadership Arc) -->
-                    <div class="bg-dark-card p-8 rounded-xl shadow-2xl border-l-4 border-secondary">
-                         <h3 class="text-3xl font-bold text-white mb-6 flex items-center">
-                            <i data-lucide="users-2" class="w-7 h-7 text-secondary mr-3"></i> Season 2: The AIESEC Leadership Arc
-                        </h3>
+    <!-- Cinematic Vignette Overlays (Light & Dark Adaptive) -->
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#F8F9FA] via-[#F8F9FA]/85 to-transparent dark:from-[#141414] dark:via-[#141414]/80 dark:to-transparent"></div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#F8F9FA] via-transparent to-[#F8F9FA]/30 dark:from-[#141414] dark:via-transparent dark:to-[#141414]/40"></div>
 
-                        <!-- Episode 1: Product Head -->
-                        <div class="p-4 border-b border-gray-700 last:border-b-0">
-                            <div class="flex justify-between items-start">
-                                <h4 class="text-xl font-semibold text-gray-200">Episode 1: Product Head of Incoming Sector | AIESEC (Feb 2022 - Jan 2023)</h4>
-                                <span class="text-sm font-medium text-primary-dark">Critical Mission</span>
-                            </div>
-                            <ul class="text-gray-400 mt-2 space-y-1 text-base ml-5 list-disc">
-                                <li>Directed a diverse team of 30 professionals in Mumbai, spearheading client acquisition and expanding strategic partnerships.</li>
-                                <li>Developed interactive dashboards using Excel/Tableau, driving data-informed decisions that contributed to **revenue exceeding ₹100,000**.</li>
-                                <li>Executed comprehensive candidate assessments to build a strong senior leadership pipeline, enhancing team effectiveness.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-2xl space-y-5">
 
+        <!-- Netflix-Style Original Badge -->
+        <div class="inline-flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-netflix-red text-white font-display text-xl leading-none pt-0.5 shadow-lg shadow-netflix-red/40">
+            S
+          </span>
+          <span class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-gray-700 dark:text-gray-200">
+            AI &bull; Analytics &bull; Project Leadership
+          </span>
+        </div>
 
-        <!-- 
-            ======================================================================
-            PROJECTS SECTION - Horizontal Rows (The Netflix Vibe)
-            ======================================================================
-        -->
-        <section id="projects" class="py-16 md:py-24 bg-dark-bg">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- ROW 1: Data & Leadership Projects -->
-                <h2 class="text-3xl font-bold text-white mb-6 flex items-center">
-                    <i data-lucide="bar-chart-3" class="w-6 h-6 text-primary mr-3"></i> Featured Content: Data & Analytical Case Studies
+        <!-- Main Title -->
+        <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl tracking-wide leading-[0.95] text-[#141414] dark:text-white drop-shadow-sm">
+          SARTHAK SONI
+        </h1>
+
+        <!-- Netflix Metadata Row -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-semibold">
+          <span class="text-emerald-600 dark:text-emerald-400 font-bold">99% Match</span>
+          <span class="text-gray-600 dark:text-gray-300">2026</span>
+          <span class="px-1.5 py-0.5 text-[11px] font-bold border border-gray-400 dark:border-gray-500 rounded text-gray-700 dark:text-gray-200">HD</span>
+          <span class="text-gray-600 dark:text-gray-300">Mumbai, India</span>
+          <span class="px-2 py-0.5 rounded bg-netflix-red/10 dark:bg-netflix-red/20 text-netflix-red border border-netflix-red/30">4+ Years Impact</span>
+        </div>
+
+        <!-- Repositioned AI & Leadership Synopsis -->
+        <p class="text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-200 max-w-xl">
+          Analytics-driven Business Consultant and Project Leader combining Generative AI fluency, large-scale data analysis, and cross-functional execution to turn complex datasets into high-stakes strategic decisions across global enterprises.
+        </p>
+
+        <!-- Primary & Secondary Netflix Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#projects"
+            class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-md bg-[#141414] text-white hover:bg-gray-800 dark:bg-white dark:text-[#141414] dark:hover:bg-gray-200 font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>Explore Projects</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="openExecutiveProfile()"
+            class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-md bg-gray-900/10 hover:bg-gray-900/20 text-[#141414] dark:bg-gray-500/40 dark:hover:bg-gray-500/60 dark:text-white backdrop-blur-md border border-gray-900/15 dark:border-white/20 font-bold text-sm sm:text-base transition-all active:scale-95 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Executive Profile</span>
+          </button>
+        </div>
+
+        <!-- Compact Executive KPI Ribbon -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 max-w-xl">
+          <div class="p-3 rounded-lg bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-sm">
+            <div class="font-display text-2xl sm:text-3xl text-netflix-red tracking-wide">90%</div>
+            <div class="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium">UPI Forecast Accuracy</div>
+          </div>
+          <div class="p-3 rounded-lg bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#141414] dark:text-white tracking-wide">60+</div>
+            <div class="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium">RBI Datasets Analyzed</div>
+          </div>
+          <div class="p-3 rounded-lg bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#141414] dark:text-white tracking-wide">30+</div>
+            <div class="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium">Team Members Led</div>
+          </div>
+          <div class="p-3 rounded-lg bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-sm">
+            <div class="font-display text-2xl sm:text-3xl text-[#141414] dark:text-white tracking-wide">4</div>
+            <div class="text-[11px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium">Global Markets Delivered</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CAROUSEL ROWS ==================== -->
+  <main class="relative z-10 -mt-6 pb-20 space-y-12 sm:space-y-16">
+
+    <!-- ROW 1: TRENDING NOW — DATA, AI & DECISION PROJECTS -->
+    <section id="projects" class="scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-netflix-red">Featured Case Studies</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#141414] dark:text-white mt-0.5">
+              Trending Now: Data, AI &amp; Decision Projects
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollCarousel('projectsTrack', -1)" aria-label="Scroll Projects Left" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" onclick="scrollCarousel('projectsTrack', 1)" aria-label="Scroll Projects Right" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="projectsTrack" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-4 pt-2 snap-x snap-mandatory scroll-smooth">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: ORIGINAL SERIES — GLOBAL PROJECT LEADERSHIP -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-netflix-red">Career Seasons</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#141414] dark:text-white mt-0.5">
+              Original Series: Global Project Leadership
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollCarousel('experienceTrack', -1)" aria-label="Scroll Experience Left" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" onclick="scrollCarousel('experienceTrack', 1)" aria-label="Scroll Experience Right" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="experienceTrack" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-4 pt-2 snap-x snap-mandatory scroll-smooth">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: TOP PICKS — AI, ANALYTICS & LEADERSHIP STACK (WITH FILTER PILLS) -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-netflix-red">Core Capabilities</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#141414] dark:text-white mt-0.5">
+              Top Picks: AI, Analytics &amp; Leadership Stack
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Pills -->
+          <div id="skillFilters" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: CRITICALLY ACCLAIMED — CERTIFICATIONS, EDUCATION & AWARDS -->
+    <section id="credentials" class="scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-netflix-red">Credentials &amp; Honors</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#141414] dark:text-white mt-0.5">
+              Critically Acclaimed: Certifications, Education &amp; Awards
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollCarousel('credentialsTrack', -1)" aria-label="Scroll Credentials Left" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" onclick="scrollCarousel('credentialsTrack', 1)" aria-label="Scroll Credentials Right" class="p-2 rounded-full bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 hover:border-netflix-red dark:hover:border-netflix-red text-gray-700 dark:text-gray-200 shadow-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="credentialsTrack" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-4 pt-2 snap-x snap-mandatory scroll-smooth">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="scroll-mt-24 pt-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl overflow-hidden bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+
+            <!-- Left Info Column -->
+            <div class="lg:col-span-5 p-6 sm:p-10 bg-gradient-to-br from-[#141414] via-[#1f1f1f] to-[#2b090b] text-white flex flex-col justify-between">
+              <div class="space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-netflix-red/20 text-netflix-red border border-netflix-red/40">
+                  Next Episode
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl tracking-wide">
+                  READY TO COLLABORATE?
                 </h2>
-                <div class="horizontal-row flex space-x-6 pb-6 overflow-x-scroll scrollbar-thin">
-                    
-                    <!-- Project Card 3: UPI Prediction -->
-                    <div class="project-card rounded-xl shadow-xl overflow-hidden flex-shrink-0">
-                        <img 
-                            src="https://placehold.co/300x200/f59e0b/000000?text=90%+Accuracy" 
-                            alt="UPI Prediction Project" 
-                            class="w-full h-40 object-cover"
-                            onerror="this.onerror=null; this.src='https://placehold.co/300x200/f59e0b/000000?text=90%+Accuracy';"
-                        >
-                        <div class="p-4">
-                            <span class="text-sm font-semibold text-secondary block mb-1">DATA SCIENCE MODEL</span>
-                            <h3 class="text-xl font-bold text-white mb-2 truncate">UPI Transactions Forecasting</h3>
-                            <p class="text-gray-400 text-sm mb-3">
-                                Predicted RBI UPI transaction values using **ARIMA/S-ARIMA** models with **90% Accuracy**.
-                            </p>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="text-xs font-semibold text-white bg-primary/80 rounded-full px-2 py-0.5">Python</span>
-                                <span class="text-xs font-semibold text-white bg-secondary/80 rounded-full px-2 py-0.5">Time Series</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 4: Stock Market Analysis -->
-                    <div class="project-card rounded-xl shadow-xl overflow-hidden flex-shrink-0">
-                        <img 
-                            src="https://placehold.co/300x200/ef4444/ffffff?text=Tableau+Dashboard" 
-                            alt="Stock Market Analysis Project" 
-                            class="w-full h-40 object-cover"
-                            onerror="this.onerror=null; this.src='https://placehold.co/300x200/ef4444/ffffff?text=Tableau+Dashboard';"
-                        >
-                        <div class="p-4">
-                            <span class="text-sm font-semibold text-secondary block mb-1">VISUALIZATION</span>
-                            <h3 class="text-xl font-bold text-white mb-2 truncate">Indian Stock Market Portfolio Analysis</h3>
-                            <p class="text-gray-400 text-sm mb-3">
-                                Interactive Tableau dashboards analyzing 20+ sources for data-driven investment decisions.
-                            </p>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="text-xs font-semibold text-white bg-primary/80 rounded-full px-2 py-0.5">Tableau</span>
-                                <span class="text-xs font-semibold text-white bg-secondary/80 rounded-full px-2 py-0.5">Data Aggregation</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- AIESEC Leadership Card (Re-purposed from the first row) -->
-                    <div class="project-card rounded-xl shadow-xl overflow-hidden flex-shrink-0">
-                        <img 
-                            src="https://placehold.co/300x200/E50914/ffffff?text=Leadership+Arc" 
-                            alt="AIESEC Leadership Project" 
-                            class="w-full h-40 object-cover"
-                            onerror="this.onerror=null; this.src='https://placehold.co/300x200/E50914/ffffff?text=Leadership+Arc';"
-                        >
-                        <div class="p-4">
-                            <span class="text-sm font-semibold text-secondary block mb-1">LEADERSHIP CASE</span>
-                            <h3 class="text-xl font-bold text-white mb-2 truncate">High-Impact Sector Leadership</h3>
-                            <p class="text-gray-400 text-sm mb-3">
-                                Directed a diverse team of 30, drove data-informed decisions, and contributed to revenue exceeding ₹100,000.
-                            </p>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="text-xs font-semibold text-white bg-primary/80 rounded-full px-2 py-0.5">Team Management</span>
-                                <span class="text-xs font-semibold text-white bg-secondary/80 rounded-full px-2 py-0.5">Stakeholder Mgt.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  Looking for a data-driven leader who bridges Generative AI, large-scale analytics, and global program execution? Let’s connect on consulting engagements, AI strategy, or analytics leadership roles.
+                </p>
+              </div>
 
-        <!-- 
-            ======================================================================
-            CONTACT SECTION - Cinematic Call to Action
-            ======================================================================
-        -->
-        <section id="contact" class="py-16 md:py-24 bg-dark-bg border-t-4 border-gray-700">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center">
-                    <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
-                        Ready to Collaborate?
-                    </h2>
-                    <p class="mt-4 text-xl text-gray-400">
-                        Let's Talk Business – for opportunities in consulting, strategy, or data projects.
-                    </p>
-                </div>
-
-                <div class="mt-12 max-w-lg mx-auto bg-[#2a2a2a] p-8 rounded-xl shadow-2xl border border-gray-700">
-                    <form onsubmit="handleFormSubmit(event)">
-                        <div class="space-y-6">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
-                                <input type="text" id="name" name="name" required 
-                                       class="mt-1 block w-full px-4 py-3 bg-[#1f1f1f] border border-gray-600 rounded-lg shadow-sm text-white focus:ring-primary focus:border-primary">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
-                                <input type="email" id="email" name="email" required 
-                                       class="mt-1 block w-full px-4 py-3 bg-[#1f1f1f] border border-gray-600 rounded-lg shadow-sm text-white focus:ring-primary focus:border-primary">
-                            </div>
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
-                                <textarea id="message" name="message" rows="4" required 
-                                          class="mt-1 block w-full px-4 py-3 bg-[#1f1f1f] border border-gray-600 rounded-lg shadow-sm text-white focus:ring-primary focus:border-primary"></textarea>
-                            </div>
-                            <div>
-                                <button type="submit" class="cta-button w-full bg-primary text-white font-semibold py-3 px-4 rounded-lg shadow-lg hover:bg-primary-dark transition duration-300 text-lg">
-                                    <i data-lucide="send" class="w-5 h-5 inline mr-2"></i> Send Engagement Request
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                    <div id="contact-message" class="mt-4 text-center text-sm font-medium hidden"></div>
-                </div>
-
-                <!-- Direct Links -->
-                <div class="mt-12 text-center flex justify-center space-x-8">
-                    <a href="mailto:sarthaksoni06@gmail.com" class="text-primary hover:text-white transition duration-300 flex items-center font-medium">
-                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i> sarthaksoni06@gmail.com
+              <div class="mt-8 space-y-4">
+                <!-- Email + One-Click Copy -->
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Email</div>
+                    <a href="mailto:sarthaksoni06@gmail.com" class="text-sm sm:text-base font-medium text-white hover:text-netflix-red transition-colors truncate block">
+                      sarthaksoni06@gmail.com
                     </a>
-                    <a href="https://linkedin.com/in/sarthak-soni" target="_blank" class="text-primary hover:text-white transition duration-300 flex items-center font-medium">
-                        <i data-lucide="linkedin" class="w-5 h-5 mr-2"></i> LinkedIn
-                    </a>
-                     <div class="text-gray-500 flex items-center font-medium">
-                        <i data-lucide="map-pin" class="w-5 h-5 mr-2"></i> Mumbai, India
-                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyEmail()"
+                    class="shrink-0 px-3 py-1.5 rounded-lg bg-netflix-red hover:bg-netflix-redHover text-white text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Copy
+                  </button>
                 </div>
-            </div>
-        </section>
-    </main>
 
-    <!-- 
-        ======================================================================
-        FOOTER
-        ======================================================================
-    -->
-    <footer class="bg-black text-white py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2025 Sarthak Soni Portfolio. All rights reserved.</p>
-            <p class="mt-2 text-sm text-gray-400">The Strategic Portfolio Experience.</p>
+                <!-- Phone -->
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Phone</div>
+                    <a href="tel:+919769409294" class="text-sm sm:text-base font-medium text-white hover:text-netflix-red transition-colors">
+                      +91 9769409294
+                    </a>
+                  </div>
+                  <span class="text-xs text-gray-400">Mumbai, India</span>
+                </div>
+
+                <!-- LinkedIn Placeholder -->
+                <a
+                  href="https://www.linkedin.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between gap-3 transition-colors group"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-lg bg-[#0A66C2]/20 text-[#3B9EFF] flex items-center justify-center font-bold text-sm">in</span>
+                    <div>
+                      <div class="text-sm font-semibold text-white group-hover:text-netflix-red transition-colors">LinkedIn Profile</div>
+                      <div class="text-xs text-gray-400">Placeholder link — update with your LinkedIn URL</div>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5H3v16h16v-2" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Interactive Form Column -->
+            <div class="lg:col-span-7 p-6 sm:p-10">
+              <h3 class="text-xl font-bold text-[#141414] dark:text-white mb-1">Send a Direct Message</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                Drop a quick note about your team, project, or opportunity.
+              </p>
+
+              <form id="contactForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Your Name</label>
+                    <input
+                      id="senderName"
+                      type="text"
+                      required
+                      placeholder="Alex Mercer"
+                      class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-netflix-darkBg border border-gray-300 dark:border-white/15 text-sm text-[#141414] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-netflix-red transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Email Address</label>
+                    <input
+                      id="senderEmail"
+                      type="email"
+                      required
+                      placeholder="alex@company.com"
+                      class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-netflix-darkBg border border-gray-300 dark:border-white/15 text-sm text-[#141414] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-netflix-red transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="senderTopic" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Topic</label>
+                  <select
+                    id="senderTopic"
+                    class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-netflix-darkBg border border-gray-300 dark:border-white/15 text-sm text-[#141414] dark:text-white focus:outline-none focus:ring-2 focus:ring-netflix-red transition-all"
+                  >
+                    <option value="AI & Data Strategy Role">AI &amp; Data Strategy Role</option>
+                    <option value="Project / Program Leadership">Project / Program Leadership</option>
+                    <option value="Analytics & Consulting Collaboration">Analytics &amp; Consulting Collaboration</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="senderMessage" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Message</label>
+                  <textarea
+                    id="senderMessage"
+                    rows="4"
+                    required
+                    placeholder="Tell me about the challenge, role, or project..."
+                    class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-netflix-darkBg border border-gray-300 dark:border-white/15 text-sm text-[#141414] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-netflix-red transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-netflix-red hover:bg-netflix-redHover text-white font-bold text-sm shadow-lg shadow-netflix-red/25 transition-all active:scale-95 cursor-pointer"
+                >
+                  <span>Send Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <!-- 
-        ======================================================================
-        JAVASCRIPT FOR INTERACTIVITY
-        ======================================================================
-    -->
-    <script>
-        // Initialize Lucide icons
-        document.addEventListener('DOMContentLoaded', (event) => {
-            lucide.createIcons();
-            
-            // Re-initialize icons after DOM changes if needed, but for a static page, once is enough.
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gray-200 dark:border-white/10 py-8 bg-white/60 dark:bg-[#0f0f0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-2xl text-netflix-red tracking-wider">SARTHAK</span>
+        <span>&copy; 2026 Sarthak Soni. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#home" class="hover:text-netflix-red transition-colors">Back to Top</a>
+        <button type="button" onclick="openExecutiveProfile()" class="hover:text-netflix-red transition-colors cursor-pointer">Executive Profile</button>
+        <button type="button" onclick="copyEmail()" class="hover:text-netflix-red transition-colors cursor-pointer">Copy Email</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NETFLIX 'MORE INFO' DETAIL MODAL ==================== -->
+  <div
+    id="detailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm transition-opacity duration-200"
+  >
+    <div
+      id="modalPanel"
+      class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto no-scrollbar rounded-2xl bg-white dark:bg-[#181818] text-[#141414] dark:text-white border border-gray-200 dark:border-white/15 shadow-2xl transform transition-all duration-200"
+    >
+      <!-- Close Button -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close Modal"
+        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-netflix-red text-white flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Banner Header -->
+      <div id="modalBanner" class="relative h-52 sm:h-64 w-full overflow-hidden flex items-end p-6 sm:p-8">
+        <!-- SVG artwork injected dynamically -->
+        <div id="modalArtwork" class="absolute inset-0"></div>
+        <!-- Gradient fade into modal body -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent dark:from-[#181818] dark:via-[#181818]/40 dark:to-transparent"></div>
+
+        <div class="relative z-10 w-full pr-10">
+          <span id="modalCategory" class="inline-block px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-widest bg-netflix-red text-white mb-2 shadow">
+            Featured
+          </span>
+          <h3 id="modalTitle" class="font-display text-3xl sm:text-5xl tracking-wide leading-none text-[#141414] dark:text-white">
+            Title
+          </h3>
+        </div>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="px-6 sm:px-8 pb-8 pt-2 space-y-6">
+        <!-- Metadata Row -->
+        <div id="modalMeta" class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Optional Stats Grid (Used for Executive Profile / Major Projects) -->
+        <div id="modalStats" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Summary Paragraph -->
+        <p id="modalSummary" class="text-sm sm:text-base leading-relaxed text-gray-700 dark:text-gray-300"></p>
+
+        <!-- Key Highlights / Bullet Points -->
+        <div id="modalBulletsWrapper" class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Key Impact &amp; Execution</h4>
+          <ul id="modalBullets" class="space-y-2.5 text-sm sm:text-[15px] text-gray-700 dark:text-gray-200">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Tech / Skill Tags -->
+        <div id="modalTagsWrapper" class="pt-2 border-t border-gray-200 dark:border-white/10">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">Tech, Methods &amp; Focus Areas</h4>
+          <div id="modalTags" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Optional Action Footer (for Executive Profile) -->
+        <div id="modalFooterActions" class="hidden pt-2 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="px-5 py-2.5 rounded-lg bg-netflix-red hover:bg-netflix-redHover text-white text-sm font-semibold transition-colors cursor-pointer"
+          >
+            Copy Email (sarthaksoni06@gmail.com)
+          </button>
+          <a
+            href="#contact"
+            onclick="closeModal()"
+            class="px-5 py-2.5 rounded-lg bg-gray-200 hover:bg-gray-300 dark:bg-white/10 dark:hover:bg-white/20 text-sm font-semibold transition-colors"
+          >
+            Jump to Contact Form
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm"
+  >
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#141414] dark:bg-white text-white dark:text-[#141414] shadow-2xl border border-white/10 dark:border-gray-200">
+      <span class="w-2.5 h-2.5 rounded-full bg-netflix-red shrink-0"></span>
+      <span id="toastMessage" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+       1. PORTFOLIO DATA (Repositioned for AI, Large-Scale Analytics & Leadership)
+       ========================================================================= */
+
+    // Reusable SVG Poster Artworks (Zero external broken images, instant load)
+    const ARTWORKS = {
+      upi: `
+        <div class="w-full h-full bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#7f1d1d] relative overflow-hidden">
+          <svg class="w-full h-full opacity-80" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="upiLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#E50914"/>
+              </linearGradient>
+              <linearGradient id="upiFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E50914" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="0" y1="45" x2="400" y2="45"/><line x1="0" y1="90" x2="400" y2="90"/>
+              <line x1="0" y1="135" x2="400" y2="135"/><line x1="0" y1="180" x2="400" y2="180"/>
+              <line x1="80" y1="0" x2="80" y2="225"/><line x1="160" y1="0" x2="160" y2="225"/>
+              <line x1="240" y1="0" x2="240" y2="225"/><line x1="320" y1="0" x2="320" y2="225"/>
+            </g>
+            <path d="M 20 185 Q 80 170 120 140 T 220 105 T 310 60 T 385 30 L 385 225 L 20 225 Z" fill="url(#upiFill)"/>
+            <path d="M 20 185 Q 80 170 120 140 T 220 105 T 310 60 T 385 30" fill="none" stroke="url(#upiLine)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="120" cy="140" r="5" fill="#38bdf8"/><circle cx="220" cy="105" r="5" fill="#a855f7"/><circle cx="310" cy="60" r="6" fill="#E50914"/>
+            <circle cx="385" cy="30" r="7" fill="#ffffff" stroke="#E50914" stroke-width="3"/>
+          </svg>
+        </div>`,
+      stocks: `
+        <div class="w-full h-full bg-gradient-to-br from-[#064e3b] via-[#0f172a] to-[#111827] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+              <line x1="0" y1="55" x2="400" y2="55"/><line x1="0" y1="110" x2="400" y2="110"/><line x1="0" y1="165" x2="400" y2="165"/>
+            </g>
+            <!-- Candlestick & Bar Motif -->
+            <rect x="40" y="130" width="16" height="55" rx="3" fill="#10b981" opacity="0.7"/>
+            <rect x="75" y="110" width="16" height="75" rx="3" fill="#10b981" opacity="0.85"/>
+            <rect x="110" y="140" width="16" height="45" rx="3" fill="#E50914" opacity="0.8"/>
+            <rect x="145" y="95" width="16" height="90" rx="3" fill="#10b981" opacity="0.9"/>
+            <rect x="180" y="75" width="16" height="110" rx="3" fill="#34d399"/>
+            <rect x="215" y="100" width="16" height="85" rx="3" fill="#E50914" opacity="0.85"/>
+            <rect x="250" y="65" width="16" height="120" rx="3" fill="#10b981"/>
+            <rect x="285" y="45" width="16" height="140" rx="3" fill="#34d399"/>
+            <rect x="320" y="35" width="16" height="150" rx="3" fill="#6ee7b7"/>
+            <path d="M 48 120 L 118 130 L 188 68 L 258 58 L 328 28" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.85"/>
+          </svg>
+        </div>`,
+      aiesec: `
+        <div class="w-full h-full bg-gradient-to-br from-[#1d4ed8] via-[#1e293b] to-[#0f172a] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <circle cx="310" cy="80" r="85" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="160 380" opacity="0.7"/>
+            <circle cx="310" cy="80" r="85" fill="none" stroke="#E50914" stroke-width="18" stroke-dasharray="90 450" stroke-dashoffset="-170" opacity="0.85"/>
+            <circle cx="310" cy="80" r="52" fill="rgba(255,255,255,0.06)"/>
+            <rect x="35" y="50" width="120" height="14" rx="7" fill="rgba(255,255,255,0.2)"/>
+            <rect x="35" y="78" width="90" height="14" rx="7" fill="#38bdf8" opacity="0.8"/>
+            <rect x="35" y="106" width="145" height="14" rx="7" fill="#E50914" opacity="0.85"/>
+            <rect x="35" y="134" width="110" height="14" rx="7" fill="rgba(255,255,255,0.35)"/>
+          </svg>
+        </div>`,
+      anomaly: `
+        <div class="w-full h-full bg-gradient-to-br from-[#3f0e13] via-[#18181b] to-[#09090b] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g stroke="rgba(229,9,20,0.25)" stroke-width="1.5">
+              <line x1="60" y1="60" x2="170" y2="110"/><line x1="170" y1="110" x2="270" y2="65"/>
+              <line x1="170" y1="110" x2="250" y2="165"/><line x1="270" y1="65" x2="345" y2="120"/>
+              <line x1="60" y1="160" x2="170" y2="110"/>
+            </g>
+            <circle cx="60" cy="60" r="10" fill="#52525b"/><circle cx="60" cy="160" r="8" fill="#52525b"/>
+            <circle cx="270" cy="65" r="11" fill="#71717a"/><circle cx="250" cy="165" r="9" fill="#71717a"/>
+            <circle cx="345" cy="120" r="10" fill="#a1a1aa"/>
+            <!-- Highlighted Anomaly Node -->
+            <circle cx="170" cy="110" r="28" fill="#E50914" opacity="0.22"/>
+            <circle cx="170" cy="110" r="14" fill="#E50914" stroke="#ffffff" stroke-width="3"/>
+          </svg>
+        </div>`,
+      eyConsultant: `
+        <div class="w-full h-full bg-gradient-to-br from-[#1f2937] via-[#111827] to-[#451a03] relative overflow-hidden">
+          <svg class="w-full h-full opacity-80" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <polygon points="0,225 180,60 400,140 400,225" fill="#facc15" opacity="0.14"/>
+            <polygon points="220,0 400,0 400,130" fill="#E50914" opacity="0.25"/>
+            <circle cx="110" cy="105" r="55" fill="none" stroke="#facc15" stroke-width="2" opacity="0.5"/>
+            <circle cx="110" cy="105" r="35" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+            <path d="M 190 150 L 240 100 L 290 120 L 355 55" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>`,
+      eyAssociate: `
+        <div class="w-full h-full bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#312e81] relative overflow-hidden">
+          <svg class="w-full h-full opacity-80" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <!-- Global Network Arcs -->
+            <ellipse cx="200" cy="120" rx="145" ry="70" fill="none" stroke="#60a5fa" stroke-width="1.5" opacity="0.35"/>
+            <ellipse cx="200" cy="120" rx="95" ry="70" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.35"/>
+            <path d="M 80 130 Q 200 25 320 115" fill="none" stroke="#E50914" stroke-width="3"/>
+            <path d="M 120 160 Q 210 70 300 75" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="80" cy="130" r="6" fill="#ffffff"/><circle cx="320" cy="115" r="6" fill="#E50914"/>
+            <circle cx="300" cy="75" r="5" fill="#38bdf8"/><circle cx="120" cy="160" r="5" fill="#facc15"/>
+          </svg>
+        </div>`,
+      aiesecLead: `
+        <div class="w-full h-full bg-gradient-to-br from-[#0369a1] via-[#0f172a] to-[#1e1b4b] relative overflow-hidden">
+          <svg class="w-full h-full opacity-80" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g fill="rgba(255,255,255,0.12)">
+              <circle cx="80" cy="80" r="22"/><circle cx="150" cy="110" r="16"/><circle cx="220" cy="70" r="28"/>
+              <circle cx="300" cy="105" r="20"/><circle cx="340" cy="55" r="14"/>
+            </g>
+            <path d="M 80 80 L 150 110 L 220 70 L 300 105 L 340 55" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          </svg>
+        </div>`,
+      certGoogle: `
+        <div class="w-full h-full bg-gradient-to-br from-[#172554] via-[#1e1b4b] to-[#0f172a] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <circle cx="310" cy="60" r="70" fill="#3b82f6" opacity="0.25"/>
+            <circle cx="90" cy="170" r="60" fill="#E50914" opacity="0.22"/>
+            <path d="M 160 112 L 200 72 L 240 112 L 200 152 Z" fill="none" stroke="#60a5fa" stroke-width="3"/>
+            <circle cx="200" cy="112" r="12" fill="#ffffff" opacity="0.85"/>
+          </svg>
+        </div>`,
+      certHarvard: `
+        <div class="w-full h-full bg-gradient-to-br from-[#7f1d1d] via-[#450a0a] to-[#18181b] relative overflow-hidden">
+          <svg class="w-full h-full opacity-80" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <path d="M 200 35 L 265 65 V 125 C 265 162 235 188 200 200 C 165 188 135 162 135 125 V 65 Z" fill="rgba(255,255,255,0.08)" stroke="#fca5a5" stroke-width="2.5"/>
+            <text x="200" y="128" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="26" letter-spacing="2">CS50x</text>
+          </svg>
+        </div>`,
+      certPython: `
+        <div class="w-full h-full bg-gradient-to-br from-[#0f172a] via-[#1e3a5f] to-[#3f2e09] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <rect x="55" y="45" width="290" height="135" rx="12" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.15)"/>
+            <circle cx="78" cy="65" r="5" fill="#E50914"/><circle cx="94" cy="65" r="5" fill="#facc15"/><circle cx="110" cy="65" r="5" fill="#22c55e"/>
+            <rect x="78" y="90" width="130" height="8" rx="4" fill="#38bdf8" opacity="0.8"/>
+            <rect x="78" y="110" width="190" height="8" rx="4" fill="#facc15" opacity="0.75"/>
+            <rect x="78" y="130" width="150" height="8" rx="4" fill="#a855f7" opacity="0.75"/>
+          </svg>
+        </div>`,
+      education: `
+        <div class="w-full h-full bg-gradient-to-br from-[#1e1b4b] via-[#111827] to-[#0f172a] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <polygon points="200,45 310,95 200,145 90,95" fill="rgba(255,255,255,0.12)" stroke="#818cf8" stroke-width="2.5"/>
+            <path d="M 135 118 V 158 C 135 172 265 172 265 158 V 118" fill="none" stroke="#c7d2fe" stroke-width="2.5"/>
+          </svg>
+        </div>`,
+      awards: `
+        <div class="w-full h-full bg-gradient-to-br from-[#451a03] via-[#1c1917] to-[#7f1d1d] relative overflow-hidden">
+          <svg class="w-full h-full opacity-85" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <polygon points="200,35 222,85 276,90 235,125 248,178 200,150 152,178 165,125 124,90 178,85" fill="#facc15" opacity="0.25" stroke="#facc15" stroke-width="2.5"/>
+          </svg>
+        </div>`,
+      profile: `
+        <div class="w-full h-full bg-gradient-to-br from-[#141414] via-[#2b090b] to-[#0f172a] relative overflow-hidden">
+          <svg class="w-full h-full opacity-75" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
+            <g stroke="rgba(229,9,20,0.35)" stroke-width="1.2">
+              <line x1="40" y1="200" x2="180" y2="110"/><line x1="180" y1="110" x2="320" y2="150"/>
+              <line x1="320" y1="150" x2="460" y2="65"/><line x1="460" y1="65" x2="560" y2="95"/>
+            </g>
+            <circle cx="180" cy="110" r="8" fill="#E50914"/><circle cx="320" cy="150" r="7" fill="#38bdf8"/><circle cx="460" cy="65" r="9" fill="#ffffff"/>
+          </svg>
+        </div>`
+    };
+
+    // Row 1: Featured Data, AI & Decision Projects
+    const PROJECTS = [
+      {
+        id: 'proj-upi',
+        category: 'AI & Time-Series ML',
+        title: 'UPI Transaction Forecasting (AI/ML)',
+        tag: '90% Accuracy',
+        year: '2021 – 2022',
+        match: '99% Match',
+        artwork: ARTWORKS.upi,
+        shortDesc: 'Predicted 2023–2024 Indian UPI transaction volumes using Python ARIMA & SARIMA models across 60+ RBI datasets.',
+        summary: 'Built an end-to-end macroeconomic forecasting pipeline to model the explosive growth of India’s Unified Payments Interface (UPI), transforming raw Reserve Bank of India (RBI) releases into high-accuracy future volume projections.',
+        bullets: [
+          'Collected, cleaned, and preprocessed 60+ official datasets from the Reserve Bank of India (RBI) to construct a unified, high-integrity time-series dataset.',
+          'Engineered and tuned ARIMA and Seasonal ARIMA (SARIMA) forecasting models in Python to capture cyclical payment spikes and long-term adoption trends.',
+          'Forecasted national transaction values for 2023 and 2024 with a validated 90% accuracy score.'
+        ],
+        tags: ['Python', 'ARIMA / SARIMA', 'Time-Series ML', 'Data Preprocessing', 'RBI Datasets']
+      },
+      {
+        id: 'proj-stocks',
+        category: 'Financial Data Analytics',
+        title: 'Indian Stock Market Portfolio Engine',
+        tag: '20+ Data Sources',
+        year: '2022',
+        match: '97% Match',
+        artwork: ARTWORKS.stocks,
+        shortDesc: 'Interactive Tableau dashboards integrating 20+ real-time sources across Indian market sectors for portfolio optimization.',
+        summary: 'Designed a multi-sector equity intelligence suite in Tableau to eliminate guesswork in portfolio allocation by consolidating fragmented market feeds into one decision-ready analytical interface.',
+        bullets: [
+          'Aggregated and integrated real-time financial data from 20+ distinct market sources covering key sectors of the Indian stock market.',
+          'Built interactive Tableau dashboards featuring sector comparisons, volatility views, and allocation drill-downs.',
+          'Delivered clear, actionable investment signals that improved personal portfolio optimization efficiency and data-driven decision-making.'
+        ],
+        tags: ['Tableau', 'Real-Time Aggregation', 'Financial Analytics', 'Data Visualization', 'Portfolio Strategy']
+      },
+      {
+        id: 'proj-aiesec',
+        category: 'Business Intelligence & Growth',
+        title: 'AIESEC Growth & Revenue Analytics',
+        tag: '₹100K+ Revenue',
+        year: '2022 – 2023',
+        match: '98% Match',
+        artwork: ARTWORKS.aiesec,
+        shortDesc: 'BI dashboards in Tableau & Excel Pivot Tables tracking recruitment funnels and KPIs for a 30-person Mumbai team.',
+        summary: 'Combined hands-on business intelligence with frontline team leadership to turn operational funnel metrics into sustained revenue growth across Mumbai’s incoming sector.',
+        bullets: [
+          'Developed interactive Excel (Pivot Tables) and Tableau dashboards to visualize conversion funnels, partner pipelines, and team KPIs.',
+          'Used real-time dashboard insights to steer recruitment and acquisition decisions, contributing directly to revenue exceeding ₹100,000.',
+          'Directed a diverse 30-person team in Mumbai, aligning daily execution with Business and Associate Directors.'
+        ],
+        tags: ['Tableau', 'Excel Pivot Tables', 'KPI Strategy', 'Revenue Analytics', 'Team Leadership']
+      },
+      {
+        id: 'proj-anomaly',
+        category: 'Enterprise Data Investigation',
+        title: 'Enterprise Ticketing Data Anomaly Investigation',
+        tag: 'Root-Cause Analytics',
+        year: '2025 – 2026',
+        match: '96% Match',
+        artwork: ARTWORKS.anomaly,
+        shortDesc: 'Large-scale evidence extraction analysis on enterprise Remedy ticketing systems to uncover hidden operational anomalies.',
+        summary: 'Applied structured data investigation techniques to high-volume enterprise ticketing logs at EY, identifying subtle functional anomalies and translating findings into executive remediation roadmaps.',
+        bullets: [
+          'Analyzed large-scale evidence extractions from enterprise Remedy ticketing systems to flag hidden operational and control anomalies.',
+          'Conducted structured root-cause analysis on functional bottlenecks and data inconsistencies across core workflows.',
+          'Synthesized complex technical evidence into clear management briefings that accelerated strategic remediation.'
+        ],
+        tags: ['Data Extraction', 'Root-Cause Analysis', 'Process Optimization', 'Enterprise Systems', 'Executive Reporting']
+      }
+    ];
+
+    // Row 2: Global Project Leadership Experience
+    const EXPERIENCE = [
+      {
+        id: 'exp-ey-consultant',
+        category: 'Season 3 • Ernst & Young (EY)',
+        title: 'Business Consultant — EY',
+        tag: 'Aug 2025 – Aug 2026',
+        year: '2025 – 2026',
+        match: '99% Match',
+        artwork: ARTWORKS.eyConsultant,
+        shortDesc: 'Orchestrated HPE enterprise program frameworks, led multi-workstream Vodafone UK delivery, and drove data-backed system investigations.',
+        summary: 'Led complex, multi-geography enterprise programs for Fortune 500 clients—bridging executive stakeholder alignment, large-scale operational gap analysis, and infrastructure resiliency validation.',
+        bullets: [
+          'Orchestrated a full-spectrum enterprise program for Hewlett Packard Enterprise (HPE)—architecting operational frameworks, executing Design Gap Assessments (DGA), and validating system resiliency across core infrastructure.',
+          'Drove a high-intensity, multi-workstream engagement for Vodafone UK as part of an elite task force, balancing concurrent delivery queues and aligning global stakeholders under tight timelines.',
+          'Led data-backed root-cause investigations on enterprise Remedy ticketing extractions, converting anomalies into streamlined executive remediation strategies.'
+        ],
+        tags: ['Program Orchestration', 'Design Gap Assessments', 'Global Stakeholders', 'HPE', 'Vodafone UK', 'Root-Cause Analytics']
+      },
+      {
+        id: 'exp-ey-associate',
+        category: 'Season 2 • Ernst & Young (EY)',
+        title: 'Associate Consultant — EY',
+        tag: 'Feb 2023 – Aug 2025',
+        year: '2023 – 2025',
+        match: '98% Match',
+        artwork: ARTWORKS.eyAssociate,
+        shortDesc: 'Selected 1 of 3 nationwide for EY South Africa banking partnership; spearheaded EY Dubai supply chain engagement & advised Accenture, Nykaa, Vodafone UK.',
+        summary: 'Fast-tracked consultant delivering cross-border technology, workflow, and business-model analysis across banking, supply chain, retail, and telecom leaders in India, Africa, the Middle East, and the UK.',
+        bullets: [
+          'Handpicked as 1 of only 3 candidates nationwide to pioneer a first-of-its-kind 3-month partnership with EY South Africa, evaluating technology systems and operational workflows for one of Africa’s largest banks.',
+          'Spearheaded a high-impact EY Dubai engagement for a global supply chain giant, leading end-to-end systems analysis that strengthened client partnerships and resilience.',
+          'Analyzed business models, organizational workflows, and resource utilization for Accenture, Nykaa, and Vodafone UK to deliver actionable strategic recommendations.'
+        ],
+        tags: ['Cross-Border Delivery', 'Business Model Analysis', 'Workflow Optimization', 'EY South Africa', 'EY Dubai', 'Fast-Track Promotion']
+      },
+      {
+        id: 'exp-aiesec',
+        category: 'Season 1 • AIESEC Mumbai',
+        title: 'Product Head (Incoming Sector) — AIESEC',
+        tag: 'Feb 2022 – Jan 2023',
+        year: '2022 – 2023',
+        match: '97% Match',
+        artwork: ARTWORKS.aiesecLead,
+        shortDesc: 'Directed 30 professionals in Mumbai, partnered with senior directors, and built BI dashboards driving ₹100,000+ in revenue.',
+        summary: 'Owned product strategy, client acquisition, and analytics for AIESEC’s incoming sector in Mumbai, scaling team output through data-informed decision-making.',
+        bullets: [
+          'Directed a diverse team of 30 professionals in Mumbai, spearheading client acquisition initiatives and expanding strategic corporate partnerships.',
+          'Collaborated closely with Business and Associate Directors to design tailored recruitment strategies aligned with partner talent priorities.',
+          'Built interactive Excel (Pivot Tables) and Tableau dashboards to track operational KPIs, driving data-informed decisions that generated ₹100,000+ in revenue.'
+        ],
+        tags: ['30-Person Leadership', 'Product Strategy', 'Tableau & Excel BI', 'Stakeholder Management', 'National Excellence Award']
+      }
+    ];
+
+    // Row 3: AI, Analytics & Leadership Stack (Filterable)
+    const SKILLS = [
+      {
+        id: 'skill-ai',
+        category: 'Generative AI & ML',
+        title: 'Generative AI & Machine Learning',
+        tag: 'AI Fluency',
+        artwork: ARTWORKS.certGoogle,
+        items: ['Vertex AI', 'Prompt Design', 'Google Cloud AI/ML', 'ARIMA / SARIMA Forecasting'],
+        summary: 'Applying Generative AI workflows, structured prompt engineering, and classical statistical machine learning to automate insights and forecast high-volume business trends.',
+        bullets: [
+          'Certified in Prompt Design in Vertex AI and Introduction to AI & Machine Learning on Google Cloud.',
+          'Hands-on predictive modeling experience with Python ARIMA & SARIMA time-series algorithms (90% validated accuracy on RBI UPI datasets).',
+          'Focus on translating AI capabilities into practical enterprise productivity and executive decision support.'
+        ]
+      },
+      {
+        id: 'skill-analytics',
+        category: 'Data Analytics & BI',
+        title: 'Data Analytics & Business Intelligence',
+        tag: 'Decision Engine',
+        artwork: ARTWORKS.stocks,
+        items: ['Python', 'Tableau', 'Power BI', 'Advanced Excel', 'Large-Dataset Preprocessing', 'Root-Cause Analysis'],
+        summary: 'Turning messy, multi-source datasets into clean analytical models and interactive executive dashboards that drive measurable commercial outcomes.',
+        bullets: [
+          'Preprocessed 60+ RBI datasets and integrated 20+ live financial data streams into unified analytical models.',
+          'Designed interactive Tableau, Power BI, and Excel Pivot Table dashboards that directly guided ₹100K+ revenue initiatives.',
+          'Experienced in anomaly detection and root-cause data investigation across enterprise ticketing and operational logs.'
+        ]
+      },
+      {
+        id: 'skill-leadership',
+        category: 'Project & Strategy Leadership',
+        title: 'Project & Strategy Leadership',
+        tag: 'Global Execution',
+        artwork: ARTWORKS.eyConsultant,
+        items: ['Cross-Functional Program Management', 'Stakeholder Alignment', 'Business Model Analysis', 'Design Gap Assessments'],
+        summary: 'Leading high-intensity, multi-stakeholder programs across four global markets—aligning technical teams and senior leadership around clear strategic milestones.',
+        bullets: [
+          'Managed concurrent global delivery workstreams for HPE, Vodafone UK, EY South Africa, and EY Dubai.',
+          'Directed a 30-member operations and acquisition team at AIESEC Mumbai.',
+          'Skilled in business model diagnostics, workflow optimization, and Design Gap Assessments (DGA).'
+        ]
+      },
+      {
+        id: 'skill-cloud',
+        category: 'Cloud & Core Tech',
+        title: 'Cloud, Core Tech & Enterprise Systems',
+        tag: 'Technical Depth',
+        artwork: ARTWORKS.certPython,
+        items: ['Google Cloud', 'DBMS', 'Data Structures & Algorithms (DSA)', 'Enterprise Systems & Governance (SOC 2, SOX, ITGC)'],
+        summary: 'Strong computer science and cloud computing fundamentals paired with deep familiarity with enterprise infrastructure resiliency and governance frameworks.',
+        bullets: [
+          'Completed extra-credit engineering coursework in Cloud Computing, DBMS, DSA, and Data Science plus Harvard’s CS50x.',
+          'Google Cloud ecosystem experience across AI/ML and modern enterprise infrastructure.',
+          'Supporting expertise in enterprise systems governance (SOC 2, SOX, ITGC) to ensure AI and data programs scale securely.'
+        ]
+      }
+    ];
+
+    // Row 4: Certifications, Education & Awards
+    const CREDENTIALS = [
+      {
+        id: 'cred-vertex',
+        category: 'Certification • Google',
+        title: 'Prompt Design in Vertex AI',
+        tag: 'Google Cloud',
+        year: 'Certified',
+        match: 'Gen AI',
+        artwork: ARTWORKS.certGoogle,
+        shortDesc: 'Hands-on mastery of multimodal prompt engineering, system instructions, and enterprise Gen AI workflows in Vertex AI.',
+        summary: 'Google Cloud credential validating practical expertise in designing, iterating, and evaluating generative AI prompts within Vertex AI Studio.',
+        bullets: [
+          'Mastered structured prompt design patterns, few-shot prompting, and output grounding for analytical and business tasks.',
+          'Applied Vertex AI generative workflows to summarize complex documentation and accelerate decision synthesis.'
+        ],
+        tags: ['Vertex AI', 'Prompt Engineering', 'Generative AI', 'Google Cloud']
+      },
+      {
+        id: 'cred-gcp-ai',
+        category: 'Certification • Google',
+        title: 'Intro to AI & Machine Learning on Google Cloud',
+        tag: 'Google Cloud',
+        year: 'Certified',
+        match: 'AI / ML',
+        artwork: ARTWORKS.upi,
+        shortDesc: 'Foundations of building, training, and deploying scalable AI and ML solutions on Google Cloud infrastructure.',
+        summary: 'Comprehensive Google Cloud certification covering the end-to-end machine learning lifecycle, data-to-AI pipelines, and cloud-native ML services.',
+        bullets: [
+          'Covered supervised/unsupervised ML architectures, BigQuery ML concepts, and Vertex AI deployment workflows.',
+          'Strengthened ability to bridge business problem framing with scalable cloud AI architectures.'
+        ],
+        tags: ['Google Cloud', 'Machine Learning', 'AI Pipelines', 'Cloud Architecture']
+      },
+      {
+        id: 'cred-cs50',
+        category: 'Certification • Harvard University',
+        title: 'CS50x: Computer Science',
+        tag: 'Harvard',
+        year: 'Certified',
+        match: 'Core CS',
+        artwork: ARTWORKS.certHarvard,
+        shortDesc: 'Harvard’s flagship computer science curriculum covering algorithms, data structures, memory, SQL, Python, and web engineering.',
+        summary: 'Completed Harvard University’s rigorous CS50x program, sharpening algorithmic thinking, software problem-solving, and computational efficiency.',
+        bullets: [
+          'Built strong fluency in algorithmic complexity, data structures, relational databases (SQL), and Python programming.',
+          'Applied structured engineering discipline to data analysis and technical consulting engagements.'
+        ],
+        tags: ['Harvard CS50x', 'Algorithms', 'Python', 'SQL', 'Problem Solving']
+      },
+      {
+        id: 'cred-udemy',
+        category: 'Certification • Udemy',
+        title: 'Python for Data Science & ML',
+        tag: 'Data Science',
+        year: 'Certified',
+        match: 'Python ML',
+        artwork: ARTWORKS.certPython,
+        shortDesc: 'End-to-end Python analytics and machine learning training covering NumPy, Pandas, visualization, and predictive modeling.',
+        summary: 'Practical, project-driven certification focused on manipulating large datasets and building predictive machine learning models in Python.',
+        bullets: [
+          'Hands-on data wrangling, exploratory data analysis, and feature engineering using Pandas and NumPy.',
+          'Implemented regression, classification, and time-series forecasting models.'
+        ],
+        tags: ['Python', 'Pandas', 'Data Science', 'Machine Learning']
+      },
+      {
+        id: 'cred-btech',
+        category: 'Education • Engineering',
+        title: 'B.Tech Electronics Engineering',
+        tag: 'Aug 2019 – May 2023',
+        year: '2019 – 2023',
+        match: 'DJ Sanghvi',
+        artwork: ARTWORKS.education,
+        shortDesc: 'Dwarkadas J. Sanghvi College of Engineering — with extra-credit coursework in AI/ML, Data Science, Cloud Computing, DBMS, DSA & Project Management.',
+        summary: 'Graduated with a Bachelor of Technology from Dwarkadas J. Sanghvi College of Engineering, Mumbai, intentionally pairing core engineering with advanced computing and business management electives.',
+        bullets: [
+          'Pursued extra-credited subjects in AI/ML (Intermediate), Data Science, Cloud Computing, DBMS, and Data Structures & Algorithms (DSA).',
+          'Completed core coursework in Business Analysis and Project Management, strengthening stakeholder and execution readiness.',
+          'Led flagship data science projects including RBI UPI Forecasting and Indian Stock Market Tableau Analytics.'
+        ],
+        tags: ['B.Tech', 'AI/ML & Data Science', 'Cloud Computing', 'DBMS & DSA', 'Project Management']
+      },
+      {
+        id: 'cred-awards',
+        category: 'Honors & Recognition',
+        title: 'Honors & Fast-Track Recognition',
+        tag: '3 Major Awards',
+        year: '2022 – 2025',
+        match: 'Top Talent',
+        artwork: ARTWORKS.awards,
+        shortDesc: 'Fast-Tracked Promotion at EY (within 1 year), National Excellence Award at AIESEC, and Early EY Full-Time Offer.',
+        summary: 'Consistently recognized for outperforming peers in high-pressure consulting delivery, cross-functional project innovation, and leadership.',
+        bullets: [
+          'Fast-Tracked Promotion — EY: Promoted to Associate Consultant within a single year, ahead of the standard cycle, based on exceptional client delivery.',
+          'National Excellence Award — AIESEC: Recognized nationally for outstanding contributions to project innovation, leadership, and cross-functional collaboration.',
+          'Prestigious Early EY Offer: Selected among a small cohort of final-year engineering students for a full-time paid EY internship, converting directly to a full-time role.'
+        ],
+        tags: ['Fast-Track Promotion', 'National Excellence Award', 'Leadership Recognition', 'EY Top Performer']
+      }
+    ];
+
+    /* =========================================================================
+       2. RENDERING FUNCTIONS FOR CAROUSELS & SKILLS
+       ========================================================================= */
+
+    function createCarouselCard(item, onClickFnName) {
+      return `
+        <article
+          onclick="${onClickFnName}('${item.id}')"
+          tabindex="0"
+          role="button"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${onClickFnName}('${item.id}');}"
+          class="group relative shrink-0 w-[275px] sm:w-[320px] snap-start rounded-xl overflow-hidden bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 shadow-md hover:shadow-2xl hover:border-netflix-red/60 dark:hover:border-netflix-red/70 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] cursor-pointer focus:outline-none focus:ring-2 focus:ring-netflix-red"
+        >
+          <!-- 16:9 Custom Artwork Thumbnail -->
+          <div class="relative aspect-video w-full overflow-hidden">
+            ${item.artwork}
+            <!-- Top Badge -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-black/75 text-white backdrop-blur-sm border border-white/15">
+              ${item.tag}
+            </span>
+            <!-- Hover Play/Info Indicator -->
+            <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="w-11 h-11 rounded-full bg-netflix-red text-white flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-emerald-600 dark:text-emerald-400">${item.match}</span>
+              <span class="text-gray-500 dark:text-gray-400">${item.year}</span>
+            </div>
+            <h3 class="text-base font-bold text-[#141414] dark:text-white group-hover:text-netflix-red transition-colors line-clamp-1">
+              ${item.title}
+            </h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-2">
+              ${item.shortDesc}
+            </p>
+            <div class="pt-1 flex items-center gap-1.5 text-xs font-semibold text-netflix-red">
+              <span>More Info</span>
+              <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCarousels() {
+      const projectsTrack = document.getElementById('projectsTrack');
+      const experienceTrack = document.getElementById('experienceTrack');
+      const credentialsTrack = document.getElementById('credentialsTrack');
+
+      if (projectsTrack) {
+        projectsTrack.innerHTML = PROJECTS.map(p => createCarouselCard(p, 'openProjectModal')).join('');
+      }
+      if (experienceTrack) {
+        experienceTrack.innerHTML = EXPERIENCE.map(e => createCarouselCard(e, 'openExperienceModal')).join('');
+      }
+      if (credentialsTrack) {
+        credentialsTrack.innerHTML = CREDENTIALS.map(c => createCarouselCard(c, 'openCredentialModal')).join('');
+      }
+    }
+
+    // Skills Filter + Cards
+    let activeSkillCategory = 'All';
+
+    function renderSkills() {
+      const filterContainer = document.getElementById('skillFilters');
+      const skillsGrid = document.getElementById('skillsGrid');
+      const categories = ['All', ...SKILLS.map(s => s.category)];
+
+      if (filterContainer) {
+        filterContainer.innerHTML = categories.map(cat => {
+          const isActive = cat === activeSkillCategory;
+          return `
+            <button
+              type="button"
+              onclick="setSkillFilter('${cat.replace(/'/g, "\\'")}')"
+              class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-netflix-red text-white shadow-md shadow-netflix-red/25'
+                  : 'bg-white dark:bg-netflix-darkCard text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:border-netflix-red'
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (skillsGrid) {
+        const filtered = activeSkillCategory === 'All'
+          ? SKILLS
+          : SKILLS.filter(s => s.category === activeSkillCategory);
+
+        skillsGrid.innerHTML = filtered.map(skill => `
+          <div
+            onclick="openSkillModal('${skill.id}')"
+            tabindex="0"
+            role="button"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkillModal('${skill.id}');}"
+            class="group rounded-xl p-5 bg-white dark:bg-netflix-darkCard border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-netflix-red/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider bg-netflix-red/10 text-netflix-red">
+                  ${skill.tag}
+                </span>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-netflix-red transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#141414] dark:text-white group-hover:text-netflix-red transition-colors mb-3">
+                ${skill.title}
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${skill.items.map(tag => `
+                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-200 border border-gray-200/80 dark:border-white/10">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100 dark:border-white/10 text-xs font-semibold text-gray-500 dark:text-gray-400 group-hover:text-netflix-red transition-colors">
+              Click to view practical application &rarr;
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function setSkillFilter(category) {
+      activeSkillCategory = category;
+      renderSkills();
+    }
+
+    // Horizontal Carousel Scroll Helper
+    function scrollCarousel(trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const scrollAmount = Math.max(300, track.clientWidth * 0.75);
+      track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       3. NETFLIX 'MORE INFO' MODAL CONTROLLER
+       ========================================================================= */
+
+    function openDetailModal(config) {
+      const modal = document.getElementById('detailModal');
+      const artworkEl = document.getElementById('modalArtwork');
+      const categoryEl = document.getElementById('modalCategory');
+      const titleEl = document.getElementById('modalTitle');
+      const metaEl = document.getElementById('modalMeta');
+      const statsEl = document.getElementById('modalStats');
+      const summaryEl = document.getElementById('modalSummary');
+      const bulletsEl = document.getElementById('modalBullets');
+      const tagsEl = document.getElementById('modalTags');
+      const footerActionsEl = document.getElementById('modalFooterActions');
+
+      artworkEl.innerHTML = config.artwork || ARTWORKS.profile;
+      categoryEl.textContent = config.category || 'Featured';
+      titleEl.textContent = config.title || '';
+
+      // Metadata pills
+      metaEl.innerHTML = `
+        <span class="text-emerald-600 dark:text-emerald-400 font-bold">${config.match || '99% Match'}</span>
+        <span class="text-gray-600 dark:text-gray-300">${config.year || '2026'}</span>
+        ${config.tag ? `<span class="px-2 py-0.5 rounded bg-netflix-red/10 text-netflix-red border border-netflix-red/30">${config.tag}</span>` : ''}
+      `;
+
+      // Optional Impact Stats Grid
+      if (config.stats && config.stats.length > 0) {
+        statsEl.classList.remove('hidden');
+        statsEl.innerHTML = config.stats.map(st => `
+          <div class="p-3 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10">
+            <div class="font-display text-2xl text-netflix-red tracking-wide">${st.value}</div>
+            <div class="text-xs text-gray-600 dark:text-gray-300 font-medium">${st.label}</div>
+          </div>
+        `).join('');
+      } else {
+        statsEl.classList.add('hidden');
+        statsEl.innerHTML = '';
+      }
+
+      summaryEl.textContent = config.summary || '';
+
+      bulletsEl.innerHTML = (config.bullets || []).map(b => `
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 w-1.5 h-1.5 rounded-full bg-netflix-red shrink-0"></span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+
+      tagsEl.innerHTML = (config.tags || []).map(t => `
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10">
+          ${t}
+        </span>
+      `).join('');
+
+      if (config.showContactActions) {
+        footerActionsEl.classList.remove('hidden');
+      } else {
+        footerActionsEl.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openProjectModal(id) {
+      const item = PROJECTS.find(p => p.id === id);
+      if (item) openDetailModal(item);
+    }
+
+    function openExperienceModal(id) {
+      const item = EXPERIENCE.find(e => e.id === id);
+      if (item) openDetailModal(item);
+    }
+
+    function openCredentialModal(id) {
+      const item = CREDENTIALS.find(c => c.id === id);
+      if (item) openDetailModal(item);
+    }
+
+    function openSkillModal(id) {
+      const item = SKILLS.find(s => s.id === id);
+      if (item) {
+        openDetailModal({
+          category: 'Core Capability Stack',
+          title: item.title,
+          tag: item.tag,
+          match: 'Core Strength',
+          year: '2026',
+          artwork: item.artwork,
+          summary: item.summary,
+          bullets: item.bullets,
+          tags: item.items
         });
+      }
+    }
 
-        // 1. Mobile Menu Toggle Logic
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIconOpen = document.getElementById('menu-icon-open');
-        const menuIconClose = document.getElementById('menu-icon-close');
+    function openExecutiveProfile() {
+      openDetailModal({
+        category: 'Executive Profile • Updated 2026',
+        title: 'SARTHAK SONI',
+        tag: 'AI • Analytics • Project Leadership',
+        match: '99% Match',
+        year: 'Mumbai, India • 4+ Years Impact',
+        artwork: ARTWORKS.profile,
+        stats: [
+          { value: '60+', label: 'RBI Datasets Preprocessed' },
+          { value: '90%', label: 'UPI Forecast Accuracy' },
+          { value: '20+', label: 'Live Market Sources Integrated' },
+          { value: '30', label: 'Team Members Directed' },
+          { value: '₹100K+', label: 'BI-Driven Revenue Impact' },
+          { value: '4 Markets', label: 'India, UK, South Africa, Dubai' }
+        ],
+        summary: 'Analytics-driven Business Consultant and Project Leader combining Generative AI fluency (Vertex AI, Google Cloud AI/ML), large-scale data analysis, and cross-functional program leadership to convert complex enterprise data into high-stakes strategic decisions. Backed by foundational enterprise governance expertise (SOC 2, SOX, ITGC) to ensure every data and AI initiative scales with operational resilience.',
+        bullets: [
+          'Global Program Leadership at EY: Orchestrated enterprise programs for Hewlett Packard Enterprise (HPE) and Vodafone UK; handpicked as 1 of 3 nationwide for EY South Africa banking systems evaluation and spearheaded EY Dubai supply chain analysis.',
+          'Large-Scale Analytics & Predictive Modeling: Preprocessed 60+ RBI datasets to forecast Indian UPI volumes with 90% accuracy (Python ARIMA/SARIMA) and integrated 20+ live market sources into Tableau portfolio dashboards.',
+          'People & Revenue Leadership: Directed a 30-person team at AIESEC Mumbai, using Tableau and Excel Pivot dashboards to guide strategy that delivered ₹100,000+ in revenue and earned a National Excellence Award.',
+          'Accelerated Trajectory: Earned a Fast-Tracked Promotion at EY within 1 year alongside Harvard CS50x and Google Cloud AI/Vertex AI credentials.'
+        ],
+        tags: ['Generative AI (Vertex AI)', 'Python & Time-Series ML', 'Tableau & Power BI', 'Global Project Leadership', 'Large-Scale Data Analysis', 'Decision Strategy', 'Enterprise Systems Resilience'],
+        showContactActions: true
+      });
+    }
 
-        mobileMenuButton.addEventListener('click', () => {
-            const isExpanded = mobileMenu.classList.toggle('hidden');
-            menuIconOpen.classList.toggle('hidden', !isExpanded);
-            menuIconClose.classList.toggle('hidden', isExpanded);
+    /* =========================================================================
+       4. LIGHT / DARK MODE TOGGLE (WITH LOCALSTORAGE PERSISTENCE)
+       ========================================================================= */
+
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const themeLabel = document.getElementById('themeLabel');
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        if (themeLabel) themeLabel.textContent = 'Light';
+      } else {
+        htmlEl.classList.remove('dark');
+        if (themeLabel) themeLabel.textContent = 'Dark';
+      }
+      try {
+        localStorage.setItem('sarthak-portfolio-theme', theme);
+      } catch (err) {
+        // Ignore storage errors in restricted sandboxed contexts
+      }
+    }
+
+    function initTheme() {
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('sarthak-portfolio-theme') || 'dark';
+      } catch (err) {
+        savedTheme = 'dark';
+      }
+      applyTheme(savedTheme);
+
+      const toggleBtn = document.getElementById('themeToggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          applyTheme(isDark ? 'light' : 'dark');
         });
+      }
+    }
 
-        // Close mobile menu when a link is clicked
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIconOpen.classList.remove('hidden');
-                menuIconClose.classList.add('hidden');
-            });
-        });
+    /* =========================================================================
+       5. CLIPBOARD COPY & TOAST NOTIFICATION (iFrame-Safe execCommand)
+       ========================================================================= */
 
+    let toastTimer = null;
 
-        // 2. Simple Form Submission Handler (Mock)
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const form = event.target;
-            const messageDiv = document.getElementById('contact-message');
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
 
-            // Simulate form submission process
-            messageDiv.classList.remove('hidden');
-            messageDiv.textContent = "Sending message...";
-            messageDiv.classList.remove('text-red-500');
-            messageDiv.classList.add('text-gray-400');
-            
-            setTimeout(() => {
-                // In a real application, you would send data to a backend API here.
-                // Since this is a static template, we'll just show a success message.
-                messageDiv.textContent = "Success! Your request has been logged. I'll connect soon.";
-                messageDiv.classList.remove('text-gray-400');
-                messageDiv.classList.add('text-primary'); // Use primary (red) for success message
-                form.reset();
-            }, 1500);
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    function copyEmail() {
+      const email = 'sarthaksoni06@gmail.com';
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Email copied: sarthaksoni06@gmail.com');
+      } catch (err) {
+        showToast('Email: sarthaksoni06@gmail.com');
+      }
+    }
+
+    /* =========================================================================
+       6. HERO NEURAL / DATA-GRID CANVAS ANIMATION (ADAPTS TO LIGHT/DARK MODE)
+       ========================================================================= */
+
+    function initNeuralCanvas() {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+
+      function resizeCanvas() {
+        const parent = canvas.parentElement;
+        width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
+        height = canvas.height = parent ? parent.clientHeight : 600;
+
+        const nodeCount = Math.min(55, Math.max(22, Math.floor((width * height) / 24000)));
+        nodes = Array.from({ length: nodeCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2.2 + 1.2,
+          accent: Math.random() < 0.28
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const lineRgb = isDark ? '255,255,255' : '20,20,20';
+        const redRgb = '229,9,20';
+
+        // Update and draw connecting lines
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 155) {
+              const alpha = (1 - dist / 155) * (isDark ? 0.22 : 0.14);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = (n.accent || m.accent)
+                ? `rgba(${redRgb}, ${alpha * 1.4})`
+                : `rgba(${lineRgb}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
         }
-    </script>
+
+        // Draw nodes
+        for (const n of nodes) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.accent
+            ? 'rgba(229, 9, 20, 0.85)'
+            : (isDark ? 'rgba(255,255,255,0.45)' : 'rgba(20,20,20,0.35)');
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(draw);
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION & EVENT LISTENERS
+       ========================================================================= */
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderCarousels();
+      renderSkills();
+      initNeuralCanvas();
+
+      // Sticky Navbar solid background on scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (!navbar) return;
+        if (window.scrollY > 30) {
+          navbar.classList.add('bg-white/95', 'dark:bg-[#141414]/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gray-200/70', 'dark:border-white/10');
+        } else {
+          navbar.classList.remove('bg-white/95', 'dark:bg-[#141414]/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gray-200/70', 'dark:border-white/10');
+        }
+      });
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuOpenIcon');
+      const closeIcon = document.getElementById('menuCloseIcon');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          openIcon.classList.toggle('hidden', !isHidden);
+          closeIcon.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          });
+        });
+      }
+
+      // Modal Close Listeners (Button, Backdrop Click, Escape Key)
+      const modal = document.getElementById('detailModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Contact Form Handler
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('senderName').value.trim();
+          showToast(`Thanks ${name || 'there'}! Your message has been received.`);
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
 </body>
 </html>
